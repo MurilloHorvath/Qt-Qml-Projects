@@ -101,6 +101,10 @@ Window {
             height: parent.height - 20
             radius: 30
 
+            CarMainView{
+
+            }
+
         }
 
         Rectangle{

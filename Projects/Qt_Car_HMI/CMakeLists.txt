@@ -17,6 +17,7 @@ qt_add_qml_module(appQt_Car_HMI
     QML_FILES
         Main.qml
         RESOURCES Images/MusicDefault.png Images/Music.png Images/HomeDefault.png Images/Home.png Images/CarDefault.png Images/Car.png Images/PushPinDefault.png Images/PushPin.png Images/MenuDefault.png Images/Menu.png
+        QML_FILES CarMainView.qml
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
