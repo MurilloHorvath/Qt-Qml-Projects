@@ -36,8 +36,32 @@ Item {
         repeat: true
 
         onTriggered:{
-            canvas.requestPaint();
+            if(isrpmstartedinforward){
+                rpmValue = rpmValue + 1
+                rpmendDegree = rpmstartDegree + rpmValue
+                if(rpmValue >= 70) isrpmstartedinforward = false
+            } else if(isrpmstartedinforward === false){
+                rpmValue = rpmValue - 1
+                rpmendDegree = rpmendDegree - 1
+                if(rpmValue <= 0) isrpmstartedinforward = true
+            }
 
+            if(isspeedstartedinforward){
+                speedValue = speedValue + 1
+                if(speedValue >= 270) isspeedstartedinforward = false
+            } else if(isspeedstartedinforward === false){
+                speedValue = speedValue - 1
+                if(speedValue <= 0) isspeedstartedinforward = true
+            }
+
+            if((initspeedDegreevalue + speedValue) > 300){
+                finalspeedEndDegreevalue = (initspeedDegreevalue + speedValue) - 360
+                if(finalspeedEndDegreevalue > 45) finalspeedEndDegreevalue = 45
+            } else{
+                finalspeedEndDegreevalue = (initspeedDegreevalue + speedValue)
+            }
+
+            canvas.requestPaint();
         }
     }
 
@@ -110,8 +134,242 @@ Item {
                     ctx.arc(540, (parent.height / 2), 175, degreesToRadians(135), degreesToRadians(45));
                     ctx.stroke();
 
-                    //Fual Ending Curves
+                    //Fual Ending Curves 1
+                    ctx.strokeStyle = "#22AFFB";
+                    ctx.lineWidth = 25;
+                    ctx.beginPath();
+                    ctx.arc(parent.width - (620), (parent.height / 2), 400, degreesToRadians(325), degreesToRadians(35));
+                    ctx.stroke();
+
+                    //Fual Ending Curves 2
+                    ctx.strokeStyle = "#FFFFFF";
+                    ctx.lineWidth = 25;
+                    ctx.beginPath();
+                    ctx.arc(parent.width - (620), (parent.height / 2), 400, degreesToRadians(fualmodestartDegree), degreesToRadians(fualmodeendDegree));
+                    ctx.stroke();
+
+                    //Fual Indication Curves 1
+                    ctx.strokeStyle = "#FFFFFF";
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.arc(parent.width - (600), (parent.height / 2), 400, degreesToRadians(323), degreesToRadians(37));
+                    ctx.stroke();
+
+                    //Center Line 1
+                    ctx.strokeStyle = "#FFFFFF";
+                    ctx.lineWidth = 5;
+                    ctx.beginPath();
+                    ctx.moveTo(440,180);
+                    ctx.lineTo(640,180);
+                    ctx.stroke();
+
+                    //Center Line 2
+                    ctx.strokeStyle = "#FFFFFF";
+                    ctx.lineWidth = 5;
+                    ctx.beginPath();
+                    ctx.moveTo(440,300);
+                    ctx.lineTo(640,300);
+                    ctx.stroke();
                 }
+            }
+
+            Text {
+                id: speedDataText
+                x: 455
+                y:(parent.height / 2) - 60
+                text: speedValue.toString() > 270 ? (270).toString() : speedValue.toString()
+                color: "#FFFFFF"
+                font.bold: true
+                font.family: "Monospace"
+                font.pixelSize: 90
+                font.letterSpacing: 1.5
+                layer.enabled: true
+                width: 180
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+                layer.effect: DropShadow{
+                    verticalOffset: 5
+                    color: "#0C5681"
+                    radius: 7
+                    samples: 1
+                    opacity: 1
+                }
+            }
+
+            Text {
+                id: unitDataText
+                x: 490
+                y: (parent.height / 2) + 60
+                text: "mph"
+                color: "#FFFFFF"
+                font.bold: true
+                font.family: "Monospace"
+                font.pixelSize: 45
+                font.letterSpacing: 1.5
+                layer.enabled: true
+                layer.effect: DropShadow{
+                    verticalOffset: 5
+                    color: "#0c5681"
+                    radius: 7
+                    samples: 1
+                    opacity: 1
+                }
+            }
+
+            Text {
+                id: pDataText
+                x: 410
+                y:(parent.height / 2) + 160
+                text: "P"
+                color: "#22affb"
+                font.bold: true
+                font.family: "Monospace"
+                font.pixelSize: 20
+                font.letterSpacing: 1.5
+            }
+
+            Text {
+                id: rDataText
+                x: 450
+                y:(parent.height / 2) + 160
+                text: "R"
+                color: "#22affb"
+                font.bold: true
+                font.family: "Monospace"
+                font.pixelSize: 20
+                font.letterSpacing: 1.5
+            }
+
+            Text {
+                id: dDataText
+                x: 515
+                y:(parent.height / 2) + 115
+                text: "D"
+                color: "#FFFFFF"
+                font.bold: true
+                font.family: "Monospace"
+                font.pixelSize: 90
+                font.letterSpacing: 1.5
+            }
+
+            Text {
+                id: nDataText
+                x: 620
+                y:(parent.height / 2) + 160
+                text: "N"
+                color: "#22affb"
+                font.bold: true
+                font.family: "Monospace"
+                font.pixelSize: 20
+                font.letterSpacing: 1.5
+            }
+
+            Text {
+                id: lDataText
+                x: 660
+                y:(parent.height / 2) + 160
+                text: "R"
+                color: "#22affb"
+                font.bold: true
+                font.family: "Monospace"
+                font.pixelSize: 20
+                font.letterSpacing: 1.5
+            }
+
+            Text {
+                id: fullDataText
+                x: 860
+                y: 20
+                text: "FULL"
+                color: "#22affb"
+                font.bold: true
+                font.family: "Monospace"
+                font.pixelSize: 30
+                font.letterSpacing: 1.5
+            }
+
+            Text {
+                id: halfDataText
+                x: 900
+                y: 225
+                text: "HALF"
+                color: "#22affb"
+                font.bold: true
+                font.family: "Monospace"
+                font.pixelSize: 30
+                font.letterSpacing: 1.5
+            }
+
+            Text {
+                id: emptyDataText
+                x: 860
+                y: 400
+                text: "EMPTY"
+                color: "#22affb"
+                font.bold: true
+                font.family: "Monospace"
+                font.pixelSize: 30
+                font.letterSpacing: 1.5
+            }
+
+            Text {
+                id: r1DataText
+                x: 200
+                y: 410
+                text: "1"
+                color: "#22affb"
+                font.bold: true
+                font.family: "Monospace"
+                font.pixelSize: 30
+                font.letterSpacing: 1.5
+            }
+
+            Text {
+                id: r2DataText
+                x: 160
+                y: 305
+                text: "2"
+                color: "#22affb"
+                font.bold: true
+                font.family: "Monospace"
+                font.pixelSize: 30
+                font.letterSpacing: 1.5
+            }
+
+            Text {
+                id: r3DataText
+                x: 140
+                y: 204
+                text: "3"
+                color: "#22affb"
+                font.bold: true
+                font.family: "Monospace"
+                font.pixelSize: 30
+                font.letterSpacing: 1.5
+            }
+
+            Text {
+                id: r4DataText
+                x: 160
+                y: 100
+                text: "4"
+                color: "#22affb"
+                font.bold: true
+                font.family: "Monospace"
+                font.pixelSize: 30
+                font.letterSpacing: 1.5
+            }
+
+            Text {
+                id: r5DataText
+                x: 200
+                y: 10
+                text: "5"
+                color: "#22affb"
+                font.bold: true
+                font.family: "Monospace"
+                font.pixelSize: 30
+                font.letterSpacing: 1.5
             }
         }
     }

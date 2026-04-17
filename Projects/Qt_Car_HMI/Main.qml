@@ -115,6 +115,10 @@ Window {
             width: (parent.width - 10) - (clMainControls.width + 20)
             height: parent.height - 20
             radius: 30
+
+            NavigationMainView{
+
+            }
         }
 
         Rectangle{
